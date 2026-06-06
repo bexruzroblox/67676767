@@ -1,0 +1,401 @@
+Mana to'liq HTML kodi:
+
+html
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitobxona — Raqamli Kutubxona</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root[data-theme="dark"] {
+  --bg: #0d0d0f;
+  --bg2: #141416;
+  --bg3: #1c1c20;
+  --bg4: #252529;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0ede8;
+  --text2: #9b9791;
+  --text3: #6a6763;
+  --accent: #c9a96e;
+  --accent2: #e8c98a;
+  --accent-bg: rgba(201,169,110,0.08);
+  --card-bg: #18181c;
+  --overlay: rgba(0,0,0,0.85);
+  --chat-user: #1e1e28;
+  --chat-ai: #1a1a1e;
+  --search-bg: #1c1c20;
+  --btn-bg: rgba(255,255,255,0.04);
+  --btn-hover: rgba(255,255,255,0.08);
+  --tag-bg: rgba(201,169,110,0.1);
+  --tag-text: #c9a96e;
+  --scrollbar: #2a2a2e;
+  --scrollbar-thumb: #3a3a3e;
+}
+:root[data-theme="light"] {
+  --bg: #f8f6f1;
+  --bg2: #f0ede6;
+  --bg3: #e8e4db;
+  --bg4: #dedad0;
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.12);
+  --text: #1a1714;
+  --text2: #6b6560;
+  --text3: #9b9590;
+  --accent: #8b5e2a;
+  --accent2: #6b4418;
+  --accent-bg: rgba(139,94,42,0.08);
+  --card-bg: #ffffff;
+  --overlay: rgba(0,0,0,0.6);
+  --chat-user: #eee9e0;
+  --chat-ai: #f8f6f1;
+  --search-bg: #ffffff;
+  --btn-bg: rgba(0,0,0,0.04);
+  --btn-hover: rgba(0,0,0,0.08);
+  --tag-bg: rgba(139,94,42,0.1);
+  --tag-text: #8b5e2a;
+  --scrollbar: #e0dbd2;
+  --scrollbar-thumb: #c8c0b4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--scrollbar)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);transition:background 0.3s,color 0.3s;overflow:hidden}
+.app{display:grid;grid-template-columns:260px 1fr;grid-template-rows:60px 1fr;height:100vh}
+header{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:0 24px;background:var(--bg2);border-bottom:1px solid var(--border);z-index:10}
+.logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--accent);letter-spacing:0.02em;white-space:nowrap}
+.logo span{color:var(--text2);font-weight:400;font-size:14px;margin-left:8px;font-family:'DM Sans',sans-serif}
+.search-wrap{flex:1;max-width:520px;margin:0 auto;position:relative}
+.search-wrap input{width:100%;background:var(--search-bg);border:1px solid var(--border2);border-radius:10px;padding:8px 16px 8px 40px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color 0.2s}
+.search-wrap input:focus{border-color:var(--accent)}
+.search-wrap input::placeholder{color:var(--text3)}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:16px}
+.header-actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{background:var(--btn-bg);border:1px solid var(--border);border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--text2);font-size:15px;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.icon-btn:hover{background:var(--btn-hover);color:var(--text)}
+.icon-btn.active{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+aside{background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;padding:20px 0}
+.sidebar-section{margin-bottom:8px}
+.sidebar-label{font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);padding:0 20px 8px}
+.sidebar-link{display:flex;align-items:center;gap:10px;padding:9px 20px;font-size:13.5px;color:var(--text2);cursor:pointer;transition:all 0.15s;border-left:2px solid transparent}
+.sidebar-link:hover{background:var(--btn-bg);color:var(--text)}
+.sidebar-link.active{background:var(--accent-bg);color:var(--accent);border-left-color:var(--accent)}
+.sidebar-link .count{margin-left:auto;font-size:11px;background:var(--bg4);padding:1px 7px;border-radius:20px;color:var(--text3)}
+.sidebar-divider{height:1px;background:var(--border);margin:12px 20px}
+.genre-list{padding:0 12px}
+.genre-tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;background:var(--tag-bg);color:var(--tag-text);cursor:pointer;margin:3px;transition:all 0.15s;border:1px solid transparent}
+.genre-tag:hover,.genre-tag.active{border-color:var(--accent);background:var(--accent-bg)}
+main{overflow-y:auto;padding:24px}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.page-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;color:var(--text)}
+.results-count{font-size:13px;color:var(--text3)}
+.books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}
+.books-list{display:flex;flex-direction:column;gap:10px}
+.book-card{cursor:pointer;transition:transform 0.2s;position:relative}
+.book-card:hover{transform:translateY(-3px)}
+.book-cover{border-radius:8px;overflow:hidden;aspect-ratio:2/3;position:relative;box-shadow:4px 6px 16px rgba(0,0,0,0.3)}
+.book-spine{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:16px 10px;position:relative}
+.book-title-cover{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;line-height:1.3;word-break:break-word}
+.book-author-cover{font-size:10px;opacity:0.7;font-weight:300;letter-spacing:0.03em}
+.book-deco{position:absolute;right:8px;top:50%;transform:translateY(-50%);opacity:0.08;font-size:48px;font-family:'Playfair Display',serif;font-weight:700}
+.book-meta{margin-top:8px}
+.book-name{font-size:12px;font-weight:500;color:var(--text);line-height:1.3;margin-bottom:2px}
+.book-by{font-size:11px;color:var(--text3)}
+.book-rating{display:flex;align-items:center;gap:3px;margin-top:4px;font-size:10px;color:var(--accent)}
+.book-list-item{display:flex;gap:14px;align-items:center;background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s}
+.book-list-item:hover{border-color:var(--border2);background:var(--bg3)}
+.book-list-cover{width:44px;height:66px;border-radius:5px;overflow:hidden;flex-shrink:0}
+.book-list-info{flex:1;min-width:0}
+.book-list-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book-list-author{font-size:12px;color:var(--text2);margin-top:2px}
+.book-list-tags{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.book-tag{font-size:10px;padding:2px 8px;border-radius:20px;background:var(--tag-bg);color:var(--tag-text)}
+.book-list-rating{font-size:12px;color:var(--accent);white-space:nowrap}
+.book-list-pages{font-size:11px;color:var(--text3);margin-top:2px}
+.modal-overlay{display:none;position:fixed;inset:0;background:var(--overlay);z-index:100;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;width:600px;max-width:90vw;max-height:85vh;overflow-y:auto;padding:32px}
+.modal-top{display:flex;gap:24px;margin-bottom:24px}
+.modal-cover{width:120px;height:180px;border-radius:8px;overflow:hidden;flex-shrink:0}
+.modal-info{flex:1}
+.modal-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;line-height:1.2;margin-bottom:6px}
+.modal-author{font-size:14px;color:var(--text2);margin-bottom:12px}
+.modal-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.modal-tag{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--tag-bg);color:var(--tag-text)}
+.modal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.modal-stat{background:var(--bg3);border-radius:8px;padding:10px;text-align:center}
+.modal-stat-val{font-size:16px;font-weight:500;color:var(--accent)}
+.modal-stat-label{font-size:10px;color:var(--text3);margin-top:2px}
+.modal-desc{font-size:14px;line-height:1.7;color:var(--text2)}
+.modal-close{position:absolute;top:16px;right:20px;background:var(--btn-bg);border:1px solid var(--border);border-radius:6px;padding:6px 10px;cursor:pointer;color:var(--text2);font-size:18px;transition:all 0.2s}
+.modal-close:hover{color:var(--text)}
+.modal-wrap{position:relative}
+.read-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--accent);color:#0d0d0f;border:none;border-radius:8px;padding:10px 20px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:opacity 0.2s}
+.read-btn:hover{opacity:0.85}
+.ai-panel{position:fixed;bottom:20px;right:20px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.ai-fab{width:48px;height:48px;border-radius:50%;background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.3);transition:transform 0.2s}
+.ai-fab:hover{transform:scale(1.08)}
+.ai-fab svg{width:22px;height:22px;fill:none;stroke:#0d0d0f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ai-chat{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;width:340px;height:460px;display:none;flex-direction:column;box-shadow:0 8px 32px rgba(0,0,0,0.4);overflow:hidden}
+.ai-chat.open{display:flex}
+.ai-header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.ai-avatar{width:32px;height:32px;border-radius:50%;background:var(--accent-bg);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center}
+.ai-avatar svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+.ai-name{font-size:14px;font-weight:500;color:var(--text)}
+.ai-status{font-size:11px;color:var(--text3);display:flex;align-items:center;gap:4px}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:#4caf50;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.ai-close-btn{margin-left:auto;background:none;border:none;cursor:pointer;color:var(--text3);font-size:18px;line-height:1}
+.ai-messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.6}
+.msg.user{background:var(--chat-user);color:var(--text);align-self:flex-end;border-bottom-right-radius:3px}
+.msg.ai{background:var(--chat-ai);color:var(--text);align-self:flex-start;border:1px solid var(--border);border-bottom-left-radius:3px}
+.ai-input-row{padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:8px}
+.ai-input{flex:1;background:var(--search-bg);border:1px solid var(--border2);border-radius:8px;padding:8px 12px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;resize:none;height:36px;transition:border-color 0.2s}
+.ai-input:focus{border-color:var(--accent)}
+.ai-input::placeholder{color:var(--text3)}
+.ai-send{background:var(--accent);border:none;border-radius:8px;padding:0 12px;cursor:pointer;color:#0d0d0f;font-size:14px;transition:opacity 0.2s;display:flex;align-items:center}
+.ai-send:hover{opacity:0.85}
+.ai-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.ai-chip{font-size:11px;padding:4px 10px;border-radius:20px;background:var(--tag-bg);color:var(--tag-text);cursor:pointer;border:1px solid transparent;transition:all 0.15s;white-space:nowrap}
+.ai-chip:hover{border-color:var(--accent)}
+.empty{text-align:center;padding:60px 20px;color:var(--text3)}
+.empty-icon{font-size:48px;margin-bottom:12px;opacity:0.3}
+.empty h3{font-size:16px;color:var(--text2);margin-bottom:6px}
+main{scrollbar-width:thin;scrollbar-color:var(--scrollbar-thumb) var(--scrollbar)}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo">Kitobxona <span>Raqamli Kutubxona</span></div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Kitob nomi, muallif yoki mavzu qidiring...">
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn active" id="viewGrid" onclick="setView('grid')">⊞ Grid</button>
+    <button class="icon-btn" id="viewList" onclick="setView('list')">☰ List</button>
+    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+  </div>
+</header>
+<aside>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Kutubxona</div>
+    <div class="sidebar-link active" onclick="filterCategory('all',this)">📚 Barcha Kitoblar <span class="count">200</span></div>
+    <div class="sidebar-link" onclick="filterCategory('favorites',this)">⭐ Eng Mashhur</div>
+    <div class="sidebar-link" onclick="filterCategory('new',this)">🆕 Yangi Qo'shilgan</div>
+    <div class="sidebar-link" onclick="filterCategory('classic',this)">🏛️ Klassiklar</div>
+  </div>
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Janrlar</div>
+    <div class="genre-list" id="genreList"></div>
+  </div>
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Reyting bo'yicha</div>
+    <div class="sidebar-link" onclick="filterRating(4.5,this)">⭐⭐⭐⭐⭐ 4.5+</div>
+    <div class="sidebar-link" onclick="filterRating(4.0,this)">⭐⭐⭐⭐ 4.0+</div>
+    <div class="sidebar-link" onclick="filterRating(3.5,this)">⭐⭐⭐ 3.5+</div>
+  </div>
+</aside>
+<main id="mainContent">
+  <div class="page-header">
+    <div>
+      <div class="page-title" id="pageTitle">Barcha Kitoblar</div>
+      <div class="results-count" id="resultsCount">200 ta kitob topildi</div>
+    </div>
+  </div>
+  <div id="booksContainer" class="books-grid"></div>
+</main>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-wrap">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal" id="modalContent"></div>
+  </div>
+</div>
+
+<div class="ai-panel">
+  <div class="ai-chat" id="aiChat">
+    <div class="ai-header">
+      <div class="ai-avatar">
+        <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.5V11h2a2 2 0 0 1 2 2v6H6v-6a2 2 0 0 1 2-2h2V9.5C8.8 8.8 8 7.5 8 6a4 4 0 0 1 4-4z"/></svg>
+      </div>
+      <div>
+        <div class="ai-name">Kitob Yordamchi</div>
+        <div class="ai-status"><span class="ai-dot"></span>Faol</div>
+      </div>
+      <button class="ai-close-btn" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="msg ai">Salom! Men sizga kitob tavsiya qilishda yoki kutubxona haqida savollaringizga javob berishda yordam beraman. Nima haqida bilmoqchisiz? 📚</div>
+    </div>
+    <div class="ai-chips">
+      <span class="ai-chip" onclick="sendChip('Eng yaxshi kitoblarni tavsiya qil')">Tavsiya ber</span>
+      <span class="ai-chip" onclick="sendChip('Roman janridan kitob tanlashda yordam ber')">Roman</span>
+      <span class="ai-chip" onclick="sendChip('Tarix kitoblari haqida ma\'lumot ber')">Tarix</span>
+      <span class="ai-chip" onclick="sendChip('Bolalar uchun kitob tavsiya qil')">Bolalar</span>
+    </div>
+    <div class="ai-input-row">
+      <textarea class="ai-input" id="aiInput" placeholder="Xabar yozing..." rows="1" onkeydown="handleAiKey(event)"></textarea>
+      <button class="ai-send" onclick="sendAiMessage()">➤</button>
+    </div>
+  </div>
+  <button class="ai-fab" onclick="toggleChat()">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+</div>
+
+<script>
+const GENRES = ['Roman','Tarix','Ilmiy','Falsafa','Badiiy','Sheriyat','Psixologiya','Biografiya','Fantastika','Detektiv','Bolalar','Iqtisodiyot'];
+const COLORS = [
+  {bg:'#1e2d3d',text:'#7eb8e8',deco:'B'},
+  {bg:'#2d1e1e',text:'#e87e7e',deco:'R'},
+  {bg:'#1e2d1e',text:'#7ec87e',deco:'G'},
+  {bg:'#2d2d1e',text:'#e8c87e',deco:'Y'},
+  {bg:'#2d1e2d',text:'#c87ee8',deco:'P'},
+  {bg:'#1e2a2d',text:'#7edde8',deco:'T'},
+  {bg:'#2a2d1e',text:'#b8e87e',deco:'L'},
+];
+const BOOKS_RAW = [
+  {title:"O'tkan kunlar",author:"Abdulla Qodiriy",genre:"Roman",year:1925,pages:380,rating:4.9,desc:"O'zbek adabiyotining durdonasi. Otabek va Kumushning muhabbat hikoyasi orqali XIX asr hayoti aks ettirilgan."},
+  {title:"Mehrobdan Chayon",author:"Abdulla Qodiriy",genre:"Roman",year:1929,pages:312,rating:4.8,desc:"O'zbek mumtoz romani. Anvar va Raʼnoning fojiaviy sevgisi tasvirlanadi."},
+  {title:"Sarob",author:"Abdulla Qahhor",genre:"Roman",year:1943,pages:280,rating:4.6,desc:"Shirin hayotni qidirgan Saodat qismati haqida hayajonli roman."},
+  {title:"Qo'shchinor Chiroqlari",author:"Abdulla Qahhor",genre:"Roman",year:1960,pages:320,rating:4.5,desc:"Kolxoz hayotini aks ettiruvchi muhim roman."},
+  {title:"Ikki Eshik Orasi",author:"Ulmas Umarbekov",genre:"Badiiy",year:1969,pages:290,rating:4.4,desc:"Insoniy munosabatlar va vijdon haqidagi asarlar."},
+  {title:"Shaytanat",author:"Tohir Malik",genre:"Detektiv",year:1993,pages:820,rating:4.9,desc:"Mustaqillik davrining eng mashhur detektiv romani."},
+  {title:"Yulduzli Tunlar",author:"Pirimqul Qodirov",genre:"Tarix",year:1978,pages:560,rating:4.8,desc:"Bobur Mirzo hayoti va siymosi haqidagi tarixiy roman."},
+  {title:"Avlodlar Dovoni",author:"Pirimqul Qodirov",genre:"Tarix",year:1985,pages:480,rating:4.7,desc:"O'zbek xalqining buyuk tarixiy davri tasvirlanadi."},
+  {title:"Uch Asrlik Bola",author:"Xurshid Davron",genre:"Badiiy",year:2002,pages:240,rating:4.3,desc:"Zamonaviy o'zbek nasrining yorqin namunasi."},
+  {title:"Baxtsiz Kuyov",author:"Abdulla Qahhor",genre:"Badiiy",year:1958,pages:180,rating:4.5,desc:"Qahhar qissalarining eng yaxshilaridan biri."},
+  {title:"Urush va Tinchlik",author:"Lev Tolstoy",genre:"Roman",year:1869,pages:1440,rating:4.8,desc:"Dunyo adabiyotining eng buyuk romani. Napoleon urushi va rus jamiyati."},
+  {title:"Anna Karenina",author:"Lev Tolstoy",genre:"Roman",year:1878,pages:864,rating:4.7,desc:"Muhabbat, jamiyat va fojiaviy taqdirlar haqida buyuk roman."},
+  {title:"Jinoyat va Jazo",author:"Fyodor Dostoyevskiy",genre:"Falsafa",year:1866,pages:576,rating:4.8,desc:"Raskolnikov jinoyati va psixologik iztiroblar haqida buyuk asar."},
+  {title:"Aka-ukalar Karamazov",author:"Fyodor Dostoyevskiy",genre:"Falsafa",year:1880,pages:796,rating:4.9,desc:"Din, axloq va oila haqida Dostoyevskiyning so'nggi buyuk romani."},
+  {title:"Sherlok Xolms",author:"Artur Konan Doyl",genre:"Detektiv",year:1887,pages:424,rating:4.7,desc:"Dunyoning eng mashhur detektivi Sherlok Xolms sarguzashtlari."},
+  {title:"1984",author:"Jorj Orwell",genre:"Fantastika",year:1949,pages:336,rating:4.8,desc:"Totalitar jamiyat va nazorat haqida keskin anti-utopiya romani."},
+  {title:"Hayvonlar Fermasi",author:"Jorj Orwell",genre:"Fantastika",year:1945,pages:112,rating:4.6,desc:"Siyosiy allegoriya - totalitarizm tanqidi."},
+  {title:"100 yil yolg'izlik",author:"Gabriel García Márquez",genre:"Roman",year:1967,pages:448,rating:4.9,desc:"Sehrli realizm durdonasi. Buendiya oilasi 7 avlodining epik hikoyasi."},
+  {title:"Master va Margarita",author:"Mixail Bulgakov",genre:"Roman",year:1967,pages:412,rating:4.9,desc:"Iblis Moskvaga keladi - din, san'at va sevgi haqida asar."},
+  {title:"Kichik Shahzoda",author:"Antoine de Saint-Exupéry",genre:"Falsafa",year:1943,pages:96,rating:4.9,desc:"Dunyo bo'ylab o'qilgan faylasufona ertak."},
+  {title:"Don Kixot",author:"Migel de Servantes",genre:"Roman",year:1605,pages:992,rating:4.7,desc:"Dunyo adabiyotining birinchi zamonaviy romani."},
+  {title:"Hamlet",author:"Uilyam Shekspir",genre:"Badiiy",year:1603,pages:192,rating:4.8,desc:"Dunyo dramaturgiyasining cho'qqisi."},
+  {title:"Romeo va Juliyetta",author:"Uilyam Shekspir",genre:"Badiiy",year:1597,pages:176,rating:4.7,desc:"Abadiy muhabbat tragediyasi."},
+  {title:"Kichik Ayollar",author:"Louisa May Alcott",genre:"Roman",year:1868,pages:760,rating:4.5,desc:"March opa-singillarining o'sib ulg'ayish hikoyasi."},
+  {title:"Mağrur va Xudbinlik",author:"Jeyn Osten",genre:"Roman",year:1813,pages:432,rating:4.8,desc:"Bennet opalarining turmush qurish sarguzashtlari."},
+  {title:"Sense va Sensibilnost",author:"Jeyn Osten",genre:"Roman",year:1811,pages:368,rating:4.5,desc:"Elinor va Marianning muhabbat hikoyasi."},
+  {title:"Garri Potter",author:"J.K. Rowling",genre:"Fantastika",year:1997,pages:309,rating:4.9,desc:"Jodugar Garri Potterni Xogvarts maktabidagi ilk sarguzashtlari."},
+  {title:"Uzuklar Hukmdori",author:"J.R.R. Tolkien",genre:"Fantastika",year:1954,pages:1178,rating:4.9,desc:"Epik fantastika. Frodo va uning Bir uzukni yo'q qilish sarguzashti."},
+  {title:"Hobbit",author:"J.R.R. Tolkien",genre:"Fantastika",year:1937,pages:310,rating:4.8,desc:"Bilbo Begginsning ajoyib sarguzashti."},
+  {title:"Alxemik",author:"Paulo Coelho",genre:"Falsafa",year:1988,pages:208,rating:4.7,desc:"Cho'ldan o'tib, o'z xazinasini topgan Santiago haqida."},
+  {title:"Yangi Dunyo",author:"Oldous Huxley",genre:"Fantastika",year:1932,pages:311,rating:4.5,desc:"Biotexnologiya asosidagi totalitar jamiyat."},
+  {title:"451 Fahrengeyt",author:"Rey Bredbury",genre:"Fantastika",year:1953,pages:256,rating:4.6,desc:"Kitoblar yoqiladigan dunyoda ularni saqlovchi kishilar."},
+  {title:"Vaqt Qisqacha Tarixi",author:"Stiven Xoking",genre:"Ilmiy",year:1988,pages:212,rating:4.7,desc:"Koinot, qora tuynuklar va vaqt haqida mashhur kitob."},
+  {title:"Sapiens",author:"Yuval Noa Xarari",genre:"Tarix",year:2011,pages:464,rating:4.8,desc:"Insoniyat tarixi - tosh davridan hozirgi kungacha."},
+  {title:"Homo Deus",author:"Yuval Noa Xarari",genre:"Tarix",year:2015,pages:512,rating:4.5,desc:"Insoniyatning kelajagi va texnologiya haqida."},
+  {title:"21 Asr Uchun 21 Dars",author:"Yuval Noa Xarari",genre:"Falsafa",year:2018,pages:400,rating:4.4,desc:"Bugungi dunyo muammolari va kelajakka qarash."},
+  {title:"Tafakkur Tuzog'i",author:"Daniel Kahneman",genre:"Psixologiya",year:2011,pages:499,rating:4.7,desc:"Inson tafakkuri va qaror qabul qilish psixologiyasi."},
+  {title:"Atom Odatlar",author:"James Clear",genre:"Psixologiya",year:2018,pages:320,rating:4.8,desc:"Kichik o'zgarishlar buyuk natijalar beradi."},
+  {title:"7 Odatlar",author:"Stephen Covey",genre:"Iqtisodiyot",year:1989,pages:432,rating:4.6,desc:"Muvaffaqiyatli odamlarning 7 ta muhim odati."},
+  {title:"Kambag'al Dad Boy Dad",author:"Robert Kiyosaki",genre:"Iqtisodiyot",year:1997,pages:336,rating:4.5,desc:"Moliyaviy savodxonlik va investitsiya haqida."},
+  {title:"Pul Psixologiyasi",author:"Morgan Housel",genre:"Iqtisodiyot",year:2020,pages:256,rating:4.7,desc:"Boylik, ochko'zlik va baxt haqida 19 ta hikoya."},
+  {title:"Steve Jobs",author:"Walter Isaacson",genre:"Biografiya",year:2011,pages:630,rating:4.7,desc:"Apple asoschisining hayoti va dahosi haqida."},
+  {title:"Mandela Uzoq Yo'l",author:"Nelson Mandela",genre:"Biografiya",year:1994,pages:656,rating:4.8,desc:"Ozodlik uchun kurash - Mandelaning o'z qo'li bilan."},
+  {title:"Elon Musk",author:"Walter Isaacson",genre:"Biografiya",year:2023,pages:615,rating:4.6,desc:"Elon Musk haqida to'liq biografiya."},
+  {title:"Franken Shteyn",author:"Meri Shelli",genre:"Fantastika",year:1818,pages:280,rating:4.4,desc:"Ilmiy fantastikaning birinchi romani."},
+  {title:"Quyosh Ham Chiqadi",author:"Ernest Xeminguey",genre:"Roman",year:1926,pages:251,rating:4.4,desc:"Yo'qolgan avlod vakillari - urushdan keyin Yevropa."},
+  {title:"Chol va Dengiz",author:"Ernest Xeminguey",genre:"Badiiy",year:1952,pages:127,rating:4.7,desc:"Nobel mukofotiga sazovor bo'lgan buyuk qissa."},
+  {title:"Buyuk Getsbi",author:"F. Scott Fitzgerald",genre:"Roman",year:1925,pages:180,rating:4.6,desc:"Amerika orzusi va uning inqirozi haqida."},
+  {title:"Donishlar Jangi",author:"Umberto Eco",genre:"Detektiv",year:1980,pages:502,rating:4.7,desc:"O'rta asr monastirida sirli o'limlar."},
+  {title:"Perfyumer",author:"Patrik Zuskind",genre:"Roman",year:1985,pages:263,rating:4.5,desc:"18-asr Fransiyadagi hid maniyagi Grenuyning hayoti."},
+  {title:"Navoiy Xazinasi",author:"Alisher Navoiy",genre:"Sheriyat",year:1494,pages:560,rating:4.9,desc:"Besh hazine - o'zbek va forsiy sheriyatning cho'qqisi."},
+  {title:"Hayrat ul-Abror",author:"Alisher Navoiy",genre:"Falsafa",year:1483,pages:280,rating:4.8,desc:"Navoiyning falsafiy-axloqiy masnaviysi."},
+  {title:"Farhod va Shirin",author:"Alisher Navoiy",genre:"Sheriyat",year:1484,pages:448,rating:4.8,desc:"Navoiyning buyuk dostonlaridan biri."},
+  {title:"Lison ut-Tayr",author:"Alisher Navoiy",genre:"Sheriyat",year:1499,pages:496,rating:4.9,desc:"Navoiyning so'nggi buyuk dostoni."},
+  {title:"Temur Tuzuklari",author:"Amir Temur",genre:"Tarix",year:1390,pages:280,rating:4.8,desc:"Sohibqiron Amir Temurning davlat boshqaruv qoidalari."},
+  {title:"Baburnoma",author:"Zahiriddin Babur",genre:"Tarix",year:1530,pages:560,rating:4.9,desc:"O'zbek adabiyotining eng qimmatli yodgorliklaridan biri."},
+  {title:"Qutadg'u Bilig",author:"Yusuf Xos Xojib",genre:"Falsafa",year:1069,pages:320,rating:4.8,desc:"Baxtga eltuvchi bilim - turkiy adabiyatning eng qadimgi nasri."},
+  {title:"Devonu Lug'otit-Turk",author:"Mahmud Qoshg'ariy",genre:"Ilmiy",year:1072,pages:640,rating:4.9,desc:"Turkiy tillari lug'ati - qomusiy asarning noyob namunasi."},
+  {title:"Alpomish",author:"Xalq dostoni",genre:"Sheriyat",year:1000,pages:480,rating:4.9,desc:"O'zbek xalqining buyuk epik dostoni."},
+  {title:"Go'ro'g'li",author:"Xalq dostoni",genre:"Sheriyat",year:1200,pages:520,rating:4.8,desc:"Go'ro'g'li va uning botir do'stlari haqida doston."},
+  {title:"Kalila va Dimna",author:"Ibn al-Muqaffa",genre:"Falsafa",year:750,pages:360,rating:4.6,desc:"Hayot hikmatlari haqida sehrli hayvonat ertaklari."},
+  {title:"Yangi Atlantida",author:"Frensis Bekon",genre:"Falsafa",year:1626,pages:96,rating:4.2,desc:"Ilm-fan asosidagi ideal jamiyat haqida utopiya."},
+  {title:"Utopiya",author:"Tomas Mor",genre:"Falsafa",year:1516,pages:160,rating:4.3,desc:"Ideal davlat haqida birinchi utopik asar."},
+  {title:"Don Kixot 2",author:"Migel de Servantes",genre:"Roman",year:1615,pages:848,rating:4.6,desc:"Don Kixotning ikkinchi qismi."},
+  {title:"Boshqaruv Sanati",author:"Sun Tzu",genre:"Iqtisodiyot",year:-500,pages:156,rating:4.8,desc:"Urush sanati - strategiya va liderlik asoslari."},
+  {title:"Machiavelli Shahzodasi",author:"Nikolo Makiavelli",genre:"Iqtisodiyot",year:1532,pages:208,rating:4.4,desc:"Siyosiy hokimiyat va boshqaruv haqida klassik asar."},
+  {title:"Millat Boyligi",author:"Adam Smit",genre:"Iqtisodiyot",year:1776,pages:1264,rating:4.5,desc:"Zamonaviy iqtisodiyotning asosi."},
+  {title:"Zero to One",author:"Peter Thiel",genre:"Iqtisodiyot",year:2014,pages:224,rating:4.5,desc:"Startaplar va yangilik haqida Silikon vodiysi tajribasi."},
+  {title:"Lean Startup",author:"Eric Ries",genre:"Iqtisodiyot",year:2011,pages:336,rating:4.4,desc:"Samarali startup qurish usullari."},
+  {title:"Dune",author:"Frank Herbert",genre:"Fantastika",year:1965,pages:896,rating:4.8,desc:"Koinot imperiyasi, siyosat va ekologiya haqida epos."},
+  {title:"Solaris",author:"Stanislav Lem",genre:"Fantastika",year:1961,pages:227,rating:4.6,desc:"Begona tsivilizatsiya bilan muloqot."},
+  {title:"Begona",author:"Albert Kamyu",genre:"Badiiy",year:1942,pages:160,rating:4.7,desc:"Me'zon va absurd haqida Kamyuning birinchi romani."},
+  {title:"Vabo",author:"Albert Kamyu",genre:"Roman",year:1947,pages:308,rating:4.6,desc:"Vabo shahrida insonlarning kurash va hamjihatligi."},
+  {title:"Baxt Ustasi",author:"Bertrand Rassel",genre:"Falsafa",year:1930,pages:207,rating:4.5,desc:"Baxtga erishish yo'llari haqida falsafiy mulohazalar."},
+  {title:"Naqsh",author:"Jorj Luis Borxes",genre:"Badiiy",year:1944,pages:178,rating:4.7,desc:"Aql va fantaziya o'rtasidagi qisqa hikoyalar."},
+  {title:"Sehrli Tog'",author:"Tomas Mann",genre:"Roman",year:1924,pages:854,rating:4.5,desc:"Sil shifoxonasida yashagan Xans Kastorpning ruhiy sayohati."},
+  {title:"Germinal",author:"Emil Zola",genre:"Roman",year:1885,pages:591,rating:4.5,desc:"Konchilar qo'zg'oloni - industrial davr kurashining eposi."},
+  {title:"Les Misérables",author:"Viktor Gyugo",genre:"Roman",year:1862,pages:1463,rating:4.8,desc:"Jan Valjan va insoniy adolat uchun kurash."},
+  {title:"Notredam Sobori",author:"Viktor Gyugo",genre:"Roman",year:1831,pages:480,rating:4.6,desc:"Kvazimodo va Esmeralda - Paris sobori soyasidagi sevgi."},
+  {title:"Dekameron",author:"Jovanni Bokkachcho",genre:"Badiiy",year:1353,pages:876,rating:4.5,desc:"100 ta hikoya - hayot, sevgi va hazil haqida."},
+  {title:"Ozodlik Haqida",author:"John Stuart Mill",genre:"Falsafa",year:1859,pages:192,rating:4.5,desc:"Individual erkinlik va jamiyat chegaralari haqida."},
+  {title:"Ijtimoiy Shartnoma",author:"Jan-Jak Russo",genre:"Falsafa",year:1762,pages:220,rating:4.4,desc:"Demokratiya va xalq suvereniteti haqida."},
+  {title:"Respublika",author:"Aflotun",genre:"Falsafa",year:-380,pages:368,rating:4.7,desc:"Ideal davlat va adolat haqida Aflotunning asosiy asari."},
+  {title:"Nikomaxiya Etikasi",author:"Aristotel",genre:"Falsafa",year:-350,pages:329,rating:4.6,desc:"Aristotelning axloq va baxt haqidagi asosiy asari."},
+  {title:"Tao Te Ching",author:"Laozi",genre:"Falsafa",year:-600,pages:112,rating:4.8,desc:"Taoizm asosi - 81 bob hikmat va falsafa."},
+  {title:"Konfutsiy Asarlari",author:"Konfutsiy",genre:"Falsafa",year:-479,pages:240,rating:4.7,desc:"Xitoy falsafasi asosi - axloq va jamiyat haqida."},
+  {title:"Odisey",author:"Gomer",genre:"Sheriyat",year:-800,pages:480,rating:4.8,desc:"Odisseyning Troyadan qaytish sarguzashtlari."},
+  {title:"Iliada",author:"Gomer",genre:"Sheriyat",year:-800,pages:512,rating:4.7,desc:"Troya urushining epik tasvirlari."},
+  {title:"Jannat Yo'qotilishi",author:"John Milton",genre:"Sheriyat",year:1667,pages:432,rating:4.6,desc:"Adam va Havo, shayton va jannat yo'qotilishi haqida."},
+  {title:"Mobi Dikk",author:"Herman Melville",genre:"Roman",year:1851,pages:720,rating:4.5,desc:"Kapitan Ahab va oq kit - epik sarguzasht romani."},
+  {title:"Huckleberry Finn",author:"Mark Tven",genre:"Roman",year:1884,pages:366,rating:4.6,desc:"Missisipi daryosida erkin ruhli Xakk sarguzashti."},
+  {title:"Tom Soyer",author:"Mark Tven",genre:"Bolalar",year:1876,pages:274,rating:4.6,desc:"Missuri shtatida yashovchi quvnoq bola Tom Soyer."},
+  {title:"Robinson Kruzo",author:"Daniyel Defo",genre:"Roman",year:1719,pages:296,rating:4.5,desc:"28 yil yolg'iz orolda yashagan kishining sarguzashti."},
+  {title:"Gulliverning Sayohatlari",author:"Jonatan Swift",genre:"Badiiy",year:1726,pages:336,rating:4.5,desc:"Satira asarida Gulliver boshdan kechirgan sayohatlar."},
+  {title:"Dante Komediyasi",author:"Dante Aligieri",genre:"Sheriyat",year:1321,pages:798,rating:4.8,desc:"Ilohiy komediya - uch qismdan iborat buyuk manuma."},
+  {title:"Bxagavat Gita",author:"Krishnadvaypayan",genre:"Falsafa",year:-400,pages:232,rating:4.8,desc:"Hindiston falsafasining asosi - yoga va ruh haqida."},
+  {title:"Pand Noma",author:"Sa'diy Sheroziy",genre:"Sheriyat",year:1258,pages:320,rating:4.8,desc:"Guliston - Sa'diyning hayot hikmatlari to'plami."},
+  {title:"Bo'ston",author:"Sa'diy Sheroziy",genre:"Sheriyat",year:1257,pages:360,rating:4.7,desc:"Sa'diyning masnaviy - axloqiy va falsafiy she'rlar."},
+  {title:"Hafiz Devoni",author:"Xoja Shamsuddin Hafiz",genre:"Sheriyat",year:1368,pages:640,rating:4.9,desc:"Forsiy sheriyatning cho'qqisi - ishq va imon madhiyalari."},
+  {title:"Ruboiyot",author:"Umar Hayyom",genre:"Sheriyat",year:1100,pages:192,rating:4.8,desc:"Hayot, vaqt, may va ishq haqida 100 ta ruboiy."},
+  {title:"Masnavi",author:"Jaloliddin Rumiy",genre:"Sheriyat",year:1273,pages:832,rating:4.9,desc:"Tasavvuf sheriyatining eng buyuk asari."},
+  {title:"Firdavsiy Shohnomasi",author:"Abulqosim Firdavsiy",genre:"Sheriyat",year:1010,pages:1024,rating:4.9,desc:"60000 baytdan iborat fors eposi."},
+  {title:"Nizomiy Xamsasi",author:"Nizomiy Ganjaviy",genre:"Sheriyat",year:1200,pages:960,rating:4.9,desc:"Besh buyuk doston - Layli va Majnun, Xusrav va Shirin."},
+  {title:"Siyosatnoma",author:"Nizomulmulk",genre:"Tarix",year:1091,pages:256,rating:4.6,desc:"Saljuqiy vaziri davlat boshqaruvi sirlarini yozgan asar."},
+  {title:"Ibn Sino Tib Qonunlari",author:"Ibn Sino",genre:"Ilmiy",year:1025,pages:864,rating:4.9,desc:"Avitsenna tibbiyot ensiklopediyasi."},
+  {title:"Al-Qonun Fit-Tibb",author:"Ibn Sino",genre:"Ilmiy",year:1020,pages:720,rating:4.8,desc:"Ibn Sinoning tibbiyot asarlari."},
+  {title:"Ihsout ul-Ulum",author:"Al-Farobiy",genre:"Falsafa",year:950,pages:192,rating:4.7,desc:"Bilimlar tasnifi - Al-Farobiyning encyclopedic asari."},
+  {title:"Hindiston Haqida",author:"Al-Beruniy",genre:"Tarix",year:1030,pages:576,rating:4.8,desc:"Al-Beruniyning Hindiston tarixi va fani haqida asari."},
+  {title:"Hayot Maqsadi",author:"Viktor Frankl",genre:"Psixologiya",year:1946,pages:192,rating:4.9,desc:"Konslager tajribasi va ma'no topish haqida buyuk asar."},
+  {title:"Rohib Ferrari Mashinasini Sotdi",author:"Robin Sharma",genre:"Psixologiya",year:1997,pages:256,rating:4.5,desc:"Hayot maqsadini topgan yurist va donishmandlik sayohati."},
+  {title:"Odatlarning Kuchi",author:"Charles Duhigg",genre:"Psixologiya",year:2012,pages:416,rating:4.5,desc:"Odatlar qanday shakllanadi va qanday o'zgartiriladi."},
+  {title:"Ajdaholar Uyasi",author:"Stieg Larsson",genre:"Detektiv",year:2005,pages:672,rating:4.7,desc:"Millenium trilogiyasi - Lizbeth Salander hikoyasi."},
+  {title:"Martian",author:"Andy Weir",genre:"Fantastika",year:2011,pages:384,rating:4.7,desc:"Marsda yolg'iz qolgan astronavtning omon qolish kurashi."},
+  {title:"Uch Jism Muammosi",author:"Liu Cixin",genre:"Fantastika",year:2008,pages:399,rating:4.8,desc:"Xitoy ilmiy fantastikasining cho'qqisi."},
+  {title:"Qorong'u O'rmon",author:"Liu Cixin",genre:"Fantastika",year:2008,pages:400,rating:4.8,desc:"Uch jism trilogiyasining ikkinchi qismi."},
+  {title:"Oliygohlik",author:"Robert Greene",genre:"Psixologiya",year:2012,pages:352,rating:4.4,desc:"Mastery - 10000 soat qoidasi va usta bo'lish sirlari."},
+  {title:"48 Qonun",author:"Robert Greene",genre:"Iqtisodiyot",year:1998,pages:480,rating:4.2,desc:"Hokimiyat va kuch uchun 48 ta qonun."},
+  {title:"Jamila",author:"Chingiz Aytmatov",genre:"Badiiy",year:1958,pages:128,rating:4.7,desc:"O'tkir muhabbat haqida Aytmatovning mashhur qissasi."},
+  {title:"Oq Kema",author:"Chingiz Aytmatov",genre:"Badiiy",year:1970,pages:176,rating:4.6,desc:"Bola va oq kemaning symbolik romani."},
+  {title:"Asrga Tatigulik Kun",author:"Chingiz Aytmatov",genre:"Roman",year:1980,pages:368,rating:4.7,desc:"Vaqt, xotira va insoniylik haqida filosofik roman."},
+  {title:"Plaha",author:"Chingiz Aytmatov",genre:"Roman",year:1986,pages:302,rating:4.4,desc:"Zamonaviy ma'naviy inqiroz haqida kuchli roman."},
+  {title:"Tug'ilish Chog'i",author:"Erkin Vohidov",genre:"Sheriyat",year:1975,pages:192,rating:4.6,desc:"O'zbek shoiri Erkin Vohidov she'rlar to'plami."},
+  {title:"Ruboiylar",author:"Abdulla Oripov",genre:"Sheriyat",year:1980,pages:160,rating:4.7,desc:"O'zbek shoiri Abdulla Oripovning lirik she'rlari."},
+  {title:"Bahor Qo'shig'i",author:"Zulfiya",genre:"Sheriyat",year:1960,pages:144,rating:4.5,desc:"O'zbek ayol shoiri Zulfiyaning she'rlar to'plami."},
+  {title:"Veronika O'lishga Qaror Qildi",author:"Paulo Coelho",genre:"Roman",year:1998,pages:226,rating:4.4,desc:"Psixiatrik klinikada hayotning qadrini topish haqida."},
+  {title:"11 Daqiqa",author:"Paulo Coelho",genre:"Roman",year:2003,pages:290,rating:4.3,desc:"Braziliyalik Maria va uning Parij sarguzashtlari."},
+  {title:"Shamol ekan Yugur",author:"Xolid Xusayniy",genre:"Roman",year:2003,pages:371,rating:4.8,desc:"Afg'onistonning azobli tarixi fonida do'stlik va xiyonat."},
+  {title:"Mening Ming va Bir Tunglarim",author:"Xolid Xusayniy",genre:"Roman",year:2007,pages:384,rating:4.6,desc:"Afg'onistondagi ayollar hayoti va azob-uqubat."},
+  {title:"Tutun va Ko'zgular",author:"Nil Geymen",genre:"Fantastika",year:2001,pages:465,rating:4.6,desc:"Amerika mifologiyasi va zamonaviy xudolar haqida."},
+  {title:"Ingliz Bemorissi",author:"Michael Ondaatje",genre:"Roman",year:1992,pages:307,rating:4.5,desc:"Ikkinchi Jahon urushi davrida sirli shaxslar hikoyasi."},
+  {title:"Siddxarta",author:"Herman Gesse",genre:"Falsafa",year:1922,pages:152,rating:4.7,desc:"Nirvanani izlagan Buddaning zamondoshi hikoyasi."},
+  {title:"Devid Kopperfild",author:"Charlz Dikkens",genre:"Roman",year:1850,pages:882,rating:4.6,desc:"Dikkensning shaxsiy sarguzashtlari asosidagi roman."},
+  {title:"Qo'sh Shahar Hikoyasi",author:"Charlz Dikkens",genre:"Roman",year:1859,pages:489,rating:4.6,desc:"Fransuz inqilobi davridagi London va Parij hayoti."},
+  {title:"Oliver Tvist",author:"Charlz Dikkens",genre:"Roman",year:1838,pages:480,rating:4.5,desc:"London ko'cha
+
